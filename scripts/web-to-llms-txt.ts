@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync } from "fs";
-import { writeFileSync } from "fs";
-import { mkdirSync } from "fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { HumanMessage, SystemMessage } from "@langchain/core/messages";
 import { ChatOpenAI } from "@langchain/openai";
 import { Command } from "commander";
@@ -63,7 +61,6 @@ async function processUrls(config: UrlConfig): Promise<string> {
 			allContent += `\n\n--- Content from ${url} ---\n${content}`;
 		} catch (error) {
 			consola.warn(`Skipping ${url} due to error`);
-			continue;
 		}
 	}
 
@@ -113,7 +110,7 @@ async function main() {
 		for (const config of configs) {
 			try {
 				const llmsTxt = await processUrls(config);
-				const outputPath = `${options.output}/${config.name}.txt`;
+				const outputPath = `${options.output}/llms-${config.name}.txt`;
 
 				writeFileSync(outputPath, llmsTxt);
 				consola.success(`Generated: ${outputPath}`);
