@@ -16,12 +16,24 @@ interface UrlConfig {
 
 interface YamlConfig extends Array<UrlConfig> {}
 
-async function fetchUrlContent(url: string): Promise<string> {
-	try {
-		const jinaUrl = `https://r.jina.ai/${url}`;
-		consola.info(`Fetching content from: ${jinaUrl}`);
+const JINA_API_KEY = process.env.JINA_API_KEY;
 
-		const response = await fetch(jinaUrl);
+async function fetchByJina(url: string): Promise<string> {
+	if (!JINA_API_KEY) {
+		throw new Error("JINA_API_KEY is not set");
+	}
+
+	const jinaUrl = `https://r.jina.ai/${url}`;
+	consola.info(`Fetching content from: ${jinaUrl}`);
+
+	try {
+		const response = await fetch(jinaUrl, {
+			headers: {
+				"X-Retain-Images": "none",
+				"X-Return-Format": "markdown",
+				Authorization: `Bearer ${JINA_API_KEY}`,
+			},
+		});
 		if (!response.ok) {
 			throw new Error(`HTTP error! status: ${response.status}`);
 		}
@@ -51,36 +63,38 @@ async function processUrls(config: UrlConfig): Promise<string> {
 	});
 
 	const systemPrompt = getSystemPrompt();
-	let allContent = "";
+	const llmsTxtResults: string[] = [];
 
 	consola.start(`Processing ${config.name} with ${config.urls.length} URLs`);
 
-	for (const url of config.urls) {
+	for (const [idx, url] of config.urls.entries()) {
 		try {
-			const content = await fetchUrlContent(url);
-			allContent += `\n\n--- Content from ${url} ---\n${content}`;
+			const content = await fetchByJina(url);
+
+			consola.info(`Converting content from ${url} to llms-txt format...`);
+			const messages = [
+				new SystemMessage(systemPrompt),
+				new HumanMessage(
+					`Please convert the following web content into llms-txt format:\n\n${content}`,
+				),
+			];
+
+			const response = await llm.invoke(messages);
+			llmsTxtResults.push(response.content as string);
+			consola.success(`Completed llms-txt for ${url}`);
 		} catch (error) {
-			consola.warn(`Skipping ${url} due to error`);
+			consola.warn(`Skipping ${url} due to error:`, error);
 		}
 	}
 
-	if (!allContent.trim()) {
-		throw new Error("No content was successfully fetched from any URL");
+	if (llmsTxtResults.length === 0) {
+		throw new Error("No content was successfully processed from any URL");
 	}
 
 	consola.info("Converting content to llms-txt format...");
+	const combined = llmsTxtResults.join("\n\n---\n\n");
 
-	const messages = [
-		new SystemMessage(systemPrompt),
-		new HumanMessage(
-			`Please convert the following web content into llms-txt format:\n\n${allContent}`,
-		),
-	];
-
-	const response = await llm.invoke(messages);
-	consola.success(`Completed processing for ${config.name}`);
-
-	return response.content as string;
+	return combined;
 }
 
 async function main() {
