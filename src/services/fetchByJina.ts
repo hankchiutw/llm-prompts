@@ -1,9 +1,9 @@
-import consola from "consola";
-import { JINA_API_KEY } from "../config";
+import consola from 'consola';
+import { JINA_API_KEY } from '../config';
 
 export async function fetchByJina(url: string): Promise<string> {
   if (!JINA_API_KEY) {
-    throw new Error("JINA_API_KEY is not set");
+    throw new Error('JINA_API_KEY is not set');
   }
 
   const jinaUrl = `https://r.jina.ai/${url}`;
@@ -12,8 +12,8 @@ export async function fetchByJina(url: string): Promise<string> {
   try {
     const response = await fetch(jinaUrl, {
       headers: {
-        "X-Retain-Images": "none",
-        "X-Return-Format": "markdown",
+        'X-Retain-Images': 'none',
+        'X-Return-Format': 'markdown',
         Authorization: `Bearer ${JINA_API_KEY}`,
       },
     });
