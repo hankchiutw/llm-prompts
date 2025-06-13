@@ -1,38 +1,41 @@
 {
-	"name": "llms-txt",
-	"version": "0.1.0",
-	"description": "Utility for generating llms-txt files from web content",
-	"scripts": {
-		"generate": "vite-node src/bin.ts web-to-llms-txt -i llms-txt.yml"
-	},
-	"keywords": [
-		"llms.txt",
-		"vibe coding",
-		"openai",
-		"langchain",
-		"jina",
-		"crawler"
-	],
-	"author": "Hank Chiu <hankchiutw@gmail.com>",
-	"license": "ISC",
-	"type": "module",
-	"bin": {
-		"llms-txt": "dist/bin.js"
-	},
-	"packageManager": "pnpm@10.10.0",
-	"engines": {
-		"node": ">=24.0.0"
-	},
-	"devDependencies": {
-		"@types/node": "24.0.0",
-		"vite-node": "3.2.3"
-	},
-	"dependencies": {
-		"@langchain/core": "0.3.57",
-		"@langchain/openai": "0.5.12",
-		"commander": "14.0.0",
-		"consola": "3.4.2",
-		"dotenv": "16.5.0",
-		"yaml": "2.8.0"
-	}
+  "name": "llms-txt",
+  "version": "0.1.0",
+  "description": "Utility for generating llms-txt files from web content",
+  "scripts": {
+    "generate": "vite-node src/bin.ts web-to-llms-txt -i llms-txt.yml",
+    "biome:check": "biome check .",
+    "biome:format": "biome format . --write"
+  },
+  "keywords": [
+    "llms.txt",
+    "vibe coding",
+    "openai",
+    "langchain",
+    "jina",
+    "crawler"
+  ],
+  "author": "Hank Chiu <hankchiutw@gmail.com>",
+  "license": "ISC",
+  "type": "module",
+  "bin": {
+    "llms-txt": "dist/bin.js"
+  },
+  "packageManager": "pnpm@10.10.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "@types/node": "24.0.0",
+    "vite-node": "3.2.3"
+  },
+  "dependencies": {
+    "@langchain/core": "0.3.57",
+    "@langchain/openai": "0.5.12",
+    "commander": "14.0.0",
+    "consola": "3.4.2",
+    "dotenv": "16.5.0",
+    "yaml": "2.8.0"
+  }
 }
