@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"description": "Utility for generating llms-txt files from web content",
 	"scripts": {
-		"generate": "node scripts/web-to-llms-txt.ts -i llms-txt.yml"
+		"generate": "vite-node src/bin.ts web-to-llms-txt -i llms-txt.yml"
 	},
 	"keywords": [
 		"llms.txt",
@@ -16,12 +16,16 @@
 	"author": "Hank Chiu <hankchiutw@gmail.com>",
 	"license": "ISC",
 	"type": "module",
+	"bin": {
+		"llms-txt": "dist/bin.js"
+	},
 	"packageManager": "pnpm@10.10.0",
 	"engines": {
 		"node": ">=24.0.0"
 	},
 	"devDependencies": {
-		"@types/node": "24.0.0"
+		"@types/node": "24.0.0",
+		"vite-node": "3.2.3"
 	},
 	"dependencies": {
 		"@langchain/core": "0.3.57",
