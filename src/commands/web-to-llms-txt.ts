@@ -4,13 +4,14 @@ import { parse } from "yaml";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import consola from "consola";
 import { YamlConfig } from "../types";
+import { DEFAULT_OUTPUT_DIR } from "../config";
 
 export function registerWebToLlmsTxtCommand(program: Command) {
   program
     .command("web-to-llms-txt")
     .description("Crawl webpages and generate llms-txt files")
     .requiredOption("-i, --input <file>", "Input YAML file path")
-    .option("-o, --output <dir>", "Output directory", "./output")
+    .option("-o, --output <dir>", "Output directory", DEFAULT_OUTPUT_DIR)
     .action(async (options) => {
       try {
         consola.info("Reading configuration file...");
