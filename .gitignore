@@ -142,6 +142,7 @@ logs
 
 # Output directory for this project
 output/
+dist/
 
 # Temporary files
 tmp/
