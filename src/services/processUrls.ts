@@ -18,7 +18,7 @@ export async function processUrls(config: UrlConfig): Promise<string> {
   const systemPrompt = getSystemPrompt();
   const llmsTxtResults: string[] = [];
 
-  consola.start(`Processing ${config.name} with ${config.urls.length} URLs`);
+  consola.box(`Processing ${config.name} with ${config.urls.length} URLs`);
 
   for (const [idx, url] of config.urls.entries()) {
     try {
