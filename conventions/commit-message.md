@@ -12,4 +12,4 @@ Example types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, r
 Optionally, include a body for more details in bullet points.
 Optionally, in the footer, use BREAKING CHANGE: followed by a detailed explanation of the breaking change.
 
-Just return the commit message, do not include any other text.
+Just return the commit message without the outer fence, do not include any other text.
